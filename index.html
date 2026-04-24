@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODTECH E-Learning — Learn Without Limits</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-blob-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,58,237,0.35) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-blob-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(6,182,212,0.25) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite reverse;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-full);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #a855f7, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat { }
+    .hero-stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+    }
+    .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-card-main {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      width: 340px;
+      position: relative;
+      z-index: 2;
+      animation: float 5s ease-in-out infinite;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+    }
+    .hero-course-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-course-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      color: white;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .hero-course-meta { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .hero-prog-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-bottom: 0.4rem; }
+    .hero-progress { height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+    .hero-progress-fill { height: 100%; width: 65%; background: linear-gradient(90deg, #a855f7, #06b6d4); border-radius: 3px; }
+
+    .hero-float-1 {
+      position: absolute;
+      top: -20px; right: -30px;
+      background: rgba(6,182,212,0.9);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      animation: float 4s ease-in-out infinite 1s;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(6,182,212,0.3);
+    }
+    .hero-float-2 {
+      position: absolute;
+      bottom: 20px; left: -40px;
+      background: rgba(245,158,11,0.9);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      animation: float 6s ease-in-out infinite 0.5s;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(245,158,11,0.3);
+    }
+    .hero-float-3 {
+      position: absolute;
+      bottom: -10px; right: 10px;
+      background: rgba(16,185,129,0.9);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      animation: float 5s ease-in-out infinite 1.5s;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(16,185,129,0.3);
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ===== FEATURES ===== */
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-main);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: var(--gradient-card);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-title { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .feature-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== COURSE CARDS HOME ===== */
+    .course-card-home {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .course-card-home:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .course-thumb-home {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .course-thumb-home .course-level {
+      position: absolute;
+      top: 1rem; right: 1rem;
+    }
+    .course-body-home { padding: 1.25rem; }
+    .course-cat { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-1); margin-bottom: 0.4rem; }
+    .course-title-home { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; color: var(--text-primary); }
+    .course-meta-home { display: flex; align-items: center; gap: 1rem; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .course-meta-home span { display: flex; align-items: center; gap: 0.25rem; }
+    .course-rating { display: flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--accent-4); font-weight: 600; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--surface-2);
+      font-family: Georgia, serif;
+    }
+    .testimonial-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.25rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; color: var(--text-primary); }
+    .author-role { font-size: 0.78rem; color: var(--text-muted); }
+    .testimonial-stars { color: var(--accent-4); font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: var(--gradient-hero);
+      border-radius: var(--radius-xl);
+      padding: 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin: 4rem 0;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-title { color: white; margin-bottom: 1rem; }
+    .cta-desc { color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-size: 1.05rem; }
+
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+      .hero-visual { display: none; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .hero-stats { gap: 1rem; }
+      .cta-section { padding: 2.5rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge animate-fade-up">
+          <span class="dot"></span>
+          🚀 New: AI & Prompt Engineering course is live!
+        </div>
+        <h1 class="hero-title animate-fade-up-1">
+          Learn Skills That<br>Shape The <span class="gradient-text">Future</span>
+        </h1>
+        <p class="hero-desc animate-fade-up-2">
+          Master in-demand tech skills with expert instructors, hands-on projects, and a community of 12,000+ learners. Your career transformation starts here.
+        </p>
+        <div class="hero-actions animate-fade-up-3">
+          <a href="courses.html" class="btn btn-primary btn-lg">⚡ Explore Courses</a>
+          <a href="login.html" class="btn btn-ghost btn-lg" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2)">▶ Watch Demo</a>
+        </div>
+        <div class="hero-stats animate-fade-up-4">
+          <div class="hero-stat">
+            <div class="hero-stat-val">12K+</div>
+            <div class="hero-stat-label">Active Learners</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">50+</div>
+            <div class="hero-stat-label">Expert Courses</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">4.9★</div>
+            <div class="hero-stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual animate-fade-up-2">
+        <div class="hero-float-1">🎉 +150 XP Earned!</div>
+        <div class="hero-float-2">⏱️ 68% Complete</div>
+        <div class="hero-float-3">🏆 Badge Unlocked!</div>
+        <div class="hero-card-main">
+          <div class="hero-course-thumb">💻</div>
+          <div class="hero-course-title">Full Stack Web Development</div>
+          <div class="hero-course-meta">By Alex Johnson • 12 Weeks</div>
+          <div class="hero-prog-label">
+            <span>Progress</span>
+            <span>65%</span>
+          </div>
+          <div class="hero-progress">
+            <div class="hero-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS STRIP ===== -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-val" data-target="12400">0</span>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-val" data-target="50">0</span>
+          <div class="stat-label">Expert Courses</div>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-val" data-target="98">0</span>
+          <div class="stat-label">% Completion Rate</div>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-val" data-target="500">0</span>
+          <div class="stat-label">Certificates Issued</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Why CODTECH</div>
+        <h2>Everything You Need To <span style="background:var(--gradient-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Succeed</span></h2>
+        <p>A complete learning ecosystem built for ambitious people who want real results.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🎯</div>
+          <h4 class="feature-title">Structured Learning Paths</h4>
+          <p class="feature-desc">Follow curated roadmaps from beginner to expert with clear milestones and hands-on projects.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📈</div>
+          <h4 class="feature-title">Real-Time Progress Tracking</h4>
+          <p class="feature-desc">Track every lesson, earn XP points, unlock badges, and visualize your growth with beautiful dashboards.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🏆</div>
+          <h4 class="feature-title">Verified Certificates</h4>
+          <p class="feature-desc">Earn industry-recognized certificates upon completion. Share on LinkedIn and impress employers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">👥</div>
+          <h4 class="feature-title">Expert Community</h4>
+          <p class="feature-desc">Join 12,000+ learners in our Discord. Get code reviews, mentorship, and accountability partners.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📱</div>
+          <h4 class="feature-title">Learn Anywhere</h4>
+          <p class="feature-desc">Fully responsive design. Continue your course on mobile, tablet or desktop seamlessly.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤖</div>
+          <h4 class="feature-title">AI-Powered Recommendations</h4>
+          <p class="feature-desc">Get smart course suggestions based on your learning history and career goals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED COURSES ===== -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Top Courses</div>
+        <h2>Featured <span style="background:var(--gradient-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Courses</span></h2>
+        <p>Hand-picked courses from our top instructors — loved by thousands of students.</p>
+      </div>
+      <div class="grid-3" id="featured-courses"></div>
+      <div style="text-align:center;margin-top:3rem" class="reveal">
+        <a href="courses.html" class="btn btn-primary btn-lg">View All Courses →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Student Stories</div>
+        <h2>What Our <span style="background:var(--gradient-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Learners</span> Say</h2>
+      </div>
+      <div class="grid-3">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">CODTECH completely transformed my career. I went from zero to landing a full-stack role in 6 months. The structured learning path made all the difference.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">R</div>
+            <div>
+              <div class="author-name">Rahul Sharma</div>
+              <div class="author-role">Full Stack Developer @ Zomato</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">The Data Science course was incredibly comprehensive. Real projects, live feedback, and instructors who actually care. Worth every minute!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)">P</div>
+            <div>
+              <div class="author-name">Priya Nair</div>
+              <div class="author-role">Data Analyst @ Infosys</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">The gamification system kept me hooked! Earning XP and badges made learning addictive in the best way. Got my certificate in 8 weeks.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">A</div>
+            <div>
+              <div class="author-name">Anika Patel</div>
+              <div class="author-role">UX Designer @ Swiggy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-section reveal">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Start Your Journey? 🚀</h2>
+          <p class="cta-desc">Join 12,000+ learners already building their future with CODTECH</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+            <a href="login.html" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="courses.html" class="btn btn-ghost btn-lg" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2)">Browse Courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('navbar-placeholder').innerHTML = getNavbarHTML('home');
+    document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+    initTheme(); initNavbar(); initScrollReveal();
+
+    // Render featured courses
+    const featured = COURSES.slice(0, 6);
+    document.getElementById('featured-courses').innerHTML = featured.map(c => {
+      const prog = getProgress();
+      const p = prog[c.id] || 0;
+      return `
+      <div class="course-card-home reveal" onclick="window.location='course-details.html?id=${c.id}'">
+        <div class="course-thumb-home" style="background:linear-gradient(135deg,${c.color}22,${c.color}44)">
+          <span>${c.emoji}</span>
+          <div class="course-level">
+            <span class="badge badge-purple">${c.level}</span>
+          </div>
+        </div>
+        <div class="course-body-home">
+          <div class="course-cat">${c.category}</div>
+          <div class="course-title-home">${c.title}</div>
+          <div class="course-meta-home">
+            <span>👨‍🏫 ${c.instructor}</span>
+            <span>⏱️ ${c.duration}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <div class="course-rating">⭐ ${c.rating} <span style="color:var(--text-muted);font-weight:400">(${(c.students/1000).toFixed(1)}k)</span></div>
+            <span style="font-size:0.75rem;color:var(--text-muted)">${c.lessons} lessons</span>
+          </div>
+          ${p > 0 ? `
+          <div class="progress-bar" title="${p}% complete">
+            <div class="progress-fill" style="width:${p}%"></div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.3rem">${p}% complete</div>
+          ` : `<button class="btn btn-primary" style="width:100%;padding:0.6rem;font-size:0.85rem" onclick="event.stopPropagation();window.location='course-details.html?id=${c.id}'">Start Learning</button>`}
+        </div>
+      </div>`;
+    }).join('');
+
+    // Animated counter
+    function animateCounters() {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current).toLocaleString() + (el.dataset.target == '98' ? '%' : '+');
+        }, 25);
+      });
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObserver.disconnect(); } });
+    }, { threshold: 0.5 });
+    const statsEl = document.querySelector('.stats-strip');
+    if (statsEl) statsObserver.observe(statsEl);
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

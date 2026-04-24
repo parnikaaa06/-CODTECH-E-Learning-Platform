@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — CODTECH E-Learning</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/courses.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero -->
+  <div class="courses-hero">
+    <div class="container">
+      <div class="section-label">📚 All Courses</div>
+      <h1>Explore Our <span style="background:var(--gradient-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Course Library</span></h1>
+      <p>50+ expert-crafted courses across web, data, design and more. Find your perfect learning path.</p>
+
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="search-input" placeholder="Search courses, skills, instructors..." />
+        <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+      </div>
+
+      <div class="filter-bar" id="category-filters">
+        <span class="filter-label">Category:</span>
+        <button class="tag active" data-cat="all">All</button>
+        <button class="tag" data-cat="Development">Development</button>
+        <button class="tag" data-cat="Data Science">Data Science</button>
+        <button class="tag" data-cat="Design">Design</button>
+        <button class="tag" data-cat="DevOps">DevOps</button>
+        <button class="tag" data-cat="Security">Security</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="container">
+    <div class="courses-layout">
+      <!-- Sidebar -->
+      <aside class="courses-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Level</div>
+          <label class="sidebar-option"><input type="checkbox" checked data-level="Beginner" /> Beginner</label>
+          <label class="sidebar-option"><input type="checkbox" checked data-level="Intermediate" /> Intermediate</label>
+          <label class="sidebar-option"><input type="checkbox" checked data-level="Advanced" /> Advanced</label>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Duration</div>
+          <label class="sidebar-option"><input type="checkbox" checked /> Under 8 weeks</label>
+          <label class="sidebar-option"><input type="checkbox" checked /> 8–10 weeks</label>
+          <label class="sidebar-option"><input type="checkbox" checked /> 10+ weeks</label>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Rating</div>
+          <label class="sidebar-option"><input type="checkbox" checked /> ⭐⭐⭐⭐⭐ 4.9+</label>
+          <label class="sidebar-option"><input type="checkbox" checked /> ⭐⭐⭐⭐ 4.5+</label>
+          <label class="sidebar-option"><input type="checkbox" checked /> ⭐⭐⭐ 4.0+</label>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">My Progress</div>
+          <label class="sidebar-option"><input type="checkbox" /> In Progress</label>
+          <label class="sidebar-option"><input type="checkbox" /> Not Started</label>
+          <label class="sidebar-option"><input type="checkbox" /> Completed</label>
+        </div>
+      </aside>
+
+      <!-- Course Grid -->
+      <div class="courses-main">
+        <div class="courses-toolbar">
+          <div class="results-count" id="results-count"><strong>6</strong> courses found</div>
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <select class="sort-select" id="sort-select">
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest</option>
+              <option value="progress">My Progress</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Skeleton -->
+        <div class="grid-3" id="skeleton-grid">
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+          <div class="skeleton-course"><div class="skeleton skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton skeleton-text w-80"></div><div class="skeleton skeleton-text w-60"></div><div class="skeleton skeleton-text w-40"></div></div></div>
+        </div>
+
+        <!-- Actual grid -->
+        <div class="grid-3" id="courses-grid" style="display:none"></div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state" style="display:none">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">No courses found</div>
+          <p>Try different keywords or remove some filters</p>
+          <button class="btn btn-secondary" style="margin-top:1rem" onclick="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendation section -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🧠 Smart Picks</div>
+        <h2>Recommended For You</h2>
+        <p>Based on your learning history, we think you'll love these.</p>
+      </div>
+      <div class="grid-3" id="recommendations"></div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

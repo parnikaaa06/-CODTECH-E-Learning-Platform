@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate — CODTECH E-Learning</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cert-page {
+      min-height: 100vh;
+      padding-top: 72px;
+      background: var(--bg-primary);
+    }
+
+    .cert-hero {
+      background: var(--gradient-hero);
+      padding: 4rem 0 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .cert-hero-content { position: relative; z-index: 1; }
+    .cert-hero h1 { color: white; margin-bottom: 0.75rem; }
+    .cert-hero p { color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto; }
+
+    /* Form section */
+    .cert-controls {
+      max-width: 700px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+    .cert-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .cert-form-title { font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .cert-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    .cert-field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .cert-field input, .cert-field select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition);
+      font-family: inherit;
+    }
+    .cert-field input:focus, .cert-field select:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(124,58,237,0.1); }
+
+    .cert-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ===== CERTIFICATE DESIGN ===== */
+    .cert-wrapper {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+    }
+    .cert-preview-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .certificate {
+      background: white;
+      border-radius: 16px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.15);
+      aspect-ratio: 1.414 / 1;
+      animation: certReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      transform-origin: center center;
+    }
+    @keyframes certReveal {
+      from { opacity: 0; transform: scale(0.85) rotateX(10deg); }
+      to   { opacity: 1; transform: scale(1) rotateX(0deg); }
+    }
+
+    /* Outer border frame */
+    .cert-frame {
+      position: absolute;
+      inset: 12px;
+      border: 2px solid #7c3aed;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cert-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 4px;
+    }
+
+    /* Corner ornaments */
+    .corner {
+      position: absolute;
+      width: 50px; height: 50px;
+      z-index: 2;
+    }
+    .corner-tl { top: 18px; left: 18px; }
+    .corner-tr { top: 18px; right: 18px; transform: scaleX(-1); }
+    .corner-bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+    .corner-br { bottom: 18px; right: 18px; transform: scale(-1); }
+
+    /* Background pattern */
+    .cert-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.04) 0%, transparent 50%);
+    }
+    .cert-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Top ribbon */
+    .cert-ribbon {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7, #06b6d4, #a855f7, #7c3aed);
+      background-size: 200% 100%;
+      animation: ribbonShift 4s linear infinite;
+    }
+    @keyframes ribbonShift {
+      0%   { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Content */
+    .cert-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem 4rem;
+      color: #1a0a3a;
+    }
+
+    .cert-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .cert-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1rem;
+    }
+    .cert-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cert-presented {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9d8cbb;
+      margin-bottom: 0.5rem;
+    }
+    .cert-of-completion {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 800;
+      color: #1a0a3a;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .cert-this-is { font-size: 0.8rem; color: #7c6fa8; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+
+    .cert-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+    .cert-underline {
+      width: 120px; height: 2px;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      margin: 0 auto 0.75rem;
+      border-radius: 1px;
+    }
+    .cert-for { font-size: 0.8rem; color: #7c6fa8; margin-bottom: 0.3rem; }
+    .cert-course-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(0.9rem, 2vw, 1.3rem);
+      font-weight: 700;
+      color: #1a0a3a;
+      margin-bottom: 0.75rem;
+    }
+    .cert-desc {
+      font-size: 0.72rem;
+      color: #9d8cbb;
+      max-width: 500px;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .cert-footer-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+      gap: 2rem;
+    }
+    .cert-sig {
+      text-align: center;
+      flex: 1;
+    }
+    .cert-sig-line {
+      width: 130px;
+      height: 1px;
+      background: rgba(124,58,237,0.4);
+      margin: 0 auto 0.3rem;
+    }
+    .cert-sig-name { font-size: 0.72rem; font-weight: 700; color: #1a0a3a; }
+    .cert-sig-role { font-size: 0.62rem; color: #9d8cbb; }
+
+    .cert-seal {
+      width: 70px; height: 70px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .cert-seal-ring {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      border: 3px solid #7c3aed;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      animation: spin-slow 12s linear infinite;
+    }
+    .cert-seal-inner {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1.4rem;
+      position: absolute;
+      animation: spin-slow 12s linear infinite reverse;
+    }
+    .cert-id {
+      font-size: 0.6rem;
+      color: #9d8cbb;
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+    .cert-date-issued {
+      font-size: 0.68rem;
+      color: #9d8cbb;
+      text-align: center;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Print styles */
+    @media print {
+      body * { visibility: hidden; }
+      .certificate, .certificate * { visibility: visible; }
+      .certificate { position: fixed; left: 0; top: 0; width: 100vw; aspect-ratio: 1.414/1; border-radius: 0; box-shadow: none; }
+      .cert-ribbon { animation: none; background: linear-gradient(90deg, #7c3aed, #06b6d4); }
+      .cert-seal-ring { animation: none; }
+      .cert-seal-inner { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cert-form-grid { grid-template-columns: 1fr; }
+      .cert-inner { padding: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <div class="cert-page">
+    <div class="cert-hero">
+      <div class="container cert-hero-content">
+        <div class="section-label" style="color:rgba(255,255,255,0.7)">🏆 Your Achievement</div>
+        <h1>Course Completion Certificate</h1>
+        <p>Download and share your verified certificate of completion</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="cert-controls">
+      <div class="cert-form-card">
+        <div class="cert-form-title">✏️ Customize Your Certificate</div>
+        <div class="cert-form-grid">
+          <div class="cert-field">
+            <label>Your Full Name</label>
+            <input type="text" id="cert-name-input" placeholder="Enter your full name" />
+          </div>
+          <div class="cert-field">
+            <label>Course</label>
+            <select id="cert-course-select">
+              <option value="">Select a course...</option>
+            </select>
+          </div>
+          <div class="cert-field">
+            <label>Completion Date</label>
+            <input type="date" id="cert-date-input" />
+          </div>
+          <div class="cert-field">
+            <label>Certificate ID</label>
+            <input type="text" id="cert-id-input" readonly style="opacity:0.6;cursor:default" />
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn btn-primary" onclick="generateCert()">✨ Generate Certificate</button>
+          <button class="btn btn-secondary" onclick="downloadCert()">⬇️ Download / Print</button>
+          <button class="btn btn-ghost" onclick="shareCert()">🔗 Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Preview -->
+    <div class="cert-wrapper">
+      <div class="cert-preview-label">— Certificate Preview —</div>
+      <div class="certificate" id="certificate">
+        <div class="cert-ribbon"></div>
+        <div class="cert-frame"></div>
+
+        <!-- Corner ornaments (SVG) -->
+        <svg class="corner corner-tl" viewBox="0 0 50 50">
+          <path d="M5,45 L5,10 Q5,5 10,5 L45,5" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle cx="5" cy="5" r="4" fill="#7c3aed" opacity="0.5"/>
+          <circle cx="5" cy="45" r="2.5" fill="#a855f7"/>
+          <circle cx="45" cy="5" r="2.5" fill="#a855f7"/>
+        </svg>
+        <svg class="corner corner-tr" viewBox="0 0 50 50">
+          <path d="M5,45 L5,10 Q5,5 10,5 L45,5" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle cx="5" cy="5" r="4" fill="#7c3aed" opacity="0.5"/>
+          <circle cx="5" cy="45" r="2.5" fill="#a855f7"/>
+          <circle cx="45" cy="5" r="2.5" fill="#a855f7"/>
+        </svg>
+        <svg class="corner corner-bl" viewBox="0 0 50 50">
+          <path d="M5,45 L5,10 Q5,5 10,5 L45,5" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle cx="5" cy="5" r="4" fill="#7c3aed" opacity="0.5"/>
+          <circle cx="5" cy="45" r="2.5" fill="#a855f7"/>
+          <circle cx="45" cy="5" r="2.5" fill="#a855f7"/>
+        </svg>
+        <svg class="corner corner-br" viewBox="0 0 50 50">
+          <path d="M5,45 L5,10 Q5,5 10,5 L45,5" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <circle cx="5" cy="5" r="4" fill="#7c3aed" opacity="0.5"/>
+          <circle cx="5" cy="45" r="2.5" fill="#a855f7"/>
+          <circle cx="45" cy="5" r="2.5" fill="#a855f7"/>
+        </svg>
+
+        <div class="cert-bg"></div>
+        <div class="cert-bg-pattern"></div>
+
+        <div class="cert-inner">
+          <div class="cert-logo-area">
+            <div class="cert-logo-icon">⚡</div>
+            <span class="cert-brand">CODTECH E-Learning</span>
+          </div>
+          <div class="cert-presented">Proudly Presents</div>
+          <div class="cert-of-completion">CERTIFICATE OF COMPLETION</div>
+          <div class="cert-this-is">This certifies that</div>
+          <div class="cert-name" id="cert-display-name">Your Name Here</div>
+          <div class="cert-underline"></div>
+          <div class="cert-for">has successfully completed the course</div>
+          <div class="cert-course-name" id="cert-display-course">Full Stack Web Development</div>
+          <div class="cert-desc" id="cert-display-desc">
+            Demonstrating exceptional dedication, skill mastery and commitment to continuous learning in software development.
+          </div>
+          <div class="cert-date-issued" id="cert-display-date">Issued on: <strong>—</strong></div>
+          <div class="cert-footer-row">
+            <div class="cert-sig">
+              <div class="cert-sig-line"></div>
+              <div class="cert-sig-name">Dr. Arjun Mehta</div>
+              <div class="cert-sig-role">Chief Learning Officer</div>
+            </div>
+            <div style="text-align:center">
+              <div class="cert-seal">
+                <div class="cert-seal-ring">
+                  <div class="cert-seal-inner">🏆</div>
+                </div>
+              </div>
+              <div class="cert-id" id="cert-display-id">ID: —</div>
+            </div>
+            <div class="cert-sig">
+              <div class="cert-sig-line"></div>
+              <div class="cert-sig-name">Priya Sharma</div>
+              <div class="cert-sig-role">Lead Instructor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Courses -->
+    <div class="container" style="max-width:900px;margin-bottom:4rem">
+      <h3 style="margin-bottom:1.25rem;text-align:center">🎓 Your Completed Courses</h3>
+      <div id="completed-courses-list"></div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('navbar-placeholder').innerHTML = getNavbarHTML('certificate');
+    document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+    initTheme(); initNavbar();
+
+    // Populate form with user data
+    const user = getUser();
+    const params = new URLSearchParams(window.location.search);
+    const preselect = params.get('course');
+
+    // Name
+    const nameInput = document.getElementById('cert-name-input');
+    if (user && user.name) nameInput.value = user.name;
+
+    // Course select
+    const select = document.getElementById('cert-course-select');
+    const prog = getProgress();
+    COURSES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.title + (prog[c.id] >= 100 ? ' ✅' : '');
+      select.appendChild(opt);
+    });
+    if (preselect) select.value = preselect;
+    else {
+      // Default to first completed or first course
+      const completed = COURSES.find(c => prog[c.id] >= 100);
+      if (completed) select.value = completed.id;
+      else select.value = '1';
+    }
+
+    // Date
+    const dateInput = document.getElementById('cert-date-input');
+    dateInput.value = new Date().toISOString().split('T')[0];
+
+    // ID
+    function genId() {
+      return 'CT-' + Math.random().toString(36).substring(2,8).toUpperCase() + '-' + new Date().getFullYear();
+    }
+    document.getElementById('cert-id-input').value = genId();
+
+    // Auto-generate on load
+    generateCert();
+
+    function generateCert() {
+      const name = document.getElementById('cert-name-input').value.trim() || 'Your Name';
+      const courseId = document.getElementById('cert-course-select').value;
+      const course = getCourse(parseInt(courseId)) || COURSES[0];
+      const dateVal = document.getElementById('cert-date-input').value;
+      const certId = document.getElementById('cert-id-input').value;
+
+      const dateStr = dateVal
+        ? new Date(dateVal).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      document.getElementById('cert-display-name').textContent = name;
+      document.getElementById('cert-display-course').textContent = course.title;
+      document.getElementById('cert-display-id').textContent = 'ID: ' + certId;
+      document.getElementById('cert-display-date').innerHTML = `Issued on: <strong>${dateStr}</strong>`;
+
+      const desc = `Demonstrating exceptional dedication, skill mastery and commitment to continuous learning in ${course.category.toLowerCase()}.`;
+      document.getElementById('cert-display-desc').textContent = desc;
+
+      // Re-trigger animation
+      const cert = document.getElementById('certificate');
+      cert.style.animation = 'none';
+      cert.offsetHeight; // reflow
+      cert.style.animation = '';
+
+      showNotification('✨ Certificate Generated!', `Certificate for "${course.title}" is ready`, 'success');
+    }
+
+    function downloadCert() {
+      generateCert();
+      setTimeout(() => window.print(), 300);
+    }
+
+    function shareCert() {
+      const name = document.getElementById('cert-display-name').textContent;
+      const course = document.getElementById('cert-display-course').textContent;
+      const text = `🎓 I just completed "${course}" on CODTECH E-Learning! Proud to earn my certificate. #CODTECH #Learning #${course.replace(/\s+/g,'')}`;
+      if (navigator.share) {
+        navigator.share({ title: 'My CODTECH Certificate', text });
+      } else {
+        navigator.clipboard.writeText(text).then(() => {
+          showNotification('🔗 Copied!', 'Share text copied to clipboard', 'success');
+        });
+      }
+    }
+
+    // Render completed courses list
+    function renderCompleted() {
+      const el = document.getElementById('completed-courses-list');
+      const completed = COURSES.filter(c => prog[c.id] >= 100);
+      const inprog = COURSES.filter(c => prog[c.id] > 0 && prog[c.id] < 100);
+
+      if (completed.length === 0 && inprog.length === 0) {
+        el.innerHTML = `
+          <div style="text-align:center;padding:3rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg)">
+            <div style="font-size:3rem;margin-bottom:1rem">📚</div>
+            <h4 style="margin-bottom:0.5rem">No courses completed yet</h4>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1.5rem">Complete a course to earn your certificate!</p>
+            <a href="courses.html" class="btn btn-primary">Browse Courses</a>
+          </div>`;
+        return;
+      }
+
+      el.innerHTML = [...completed, ...inprog].map(c => {
+        const p = prog[c.id];
+        const done = p >= 100;
+        return `
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1.25rem;margin-bottom:0.75rem;transition:all var(--transition)" onmouseover="this.style.transform='translateX(4px)'" onmouseout="this.style.transform=''">
+          <div style="width:52px;height:52px;border-radius:var(--radius-md);background:linear-gradient(135deg,${c.color}22,${c.color}44);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">${c.emoji}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:0.95rem;color:var(--text-primary);margin-bottom:0.25rem">${c.title}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">By ${c.instructor} · ${c.category}</div>
+            ${!done ? `<div style="margin-top:0.4rem"><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div><div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem">${p}% complete</div></div>` : ''}
+          </div>
+          <div style="flex-shrink:0">
+            ${done
+              ? `<button class="btn btn-primary btn-sm" onclick="document.getElementById('cert-course-select').value='${c.id}';generateCert()">📜 View Cert</button>`
+              : `<button class="btn btn-secondary btn-sm" onclick="window.location='course-details.html?id=${c.id}'">▶ Continue</button>`
+            }
+          </div>
+          ${done ? '<div style="flex-shrink:0"><span class="badge badge-green">✅ Completed</span></div>' : ''}
+        </div>`;
+      }).join('');
+    }
+    renderCompleted();
+
+    // Live preview update
+    ['cert-name-input','cert-course-select','cert-date-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => generateCert());
+    });
+
+    if (!document.getElementById('notif-container')) {
+      const c = document.createElement('div');
+      c.id = 'notif-container';
+      c.className = 'notification-container';
+      document.body.appendChild(c);
+    }
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

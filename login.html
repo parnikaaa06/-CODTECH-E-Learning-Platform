@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — CODTECH E-Learning</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #7c3aed; top: -100px; left: -100px; animation: float 6s ease-in-out infinite; }
+    .blob-2 { width: 400px; height: 400px; background: #06b6d4; bottom: -80px; right: -80px; animation: float 8s ease-in-out infinite reverse; }
+    .blob-3 { width: 300px; height: 300px; background: #a855f7; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: float 5s ease-in-out infinite 2s; }
+
+    .login-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      padding: 1.5rem;
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    [data-theme="light"] .login-card {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: white;
+      margin-bottom: 2rem;
+    }
+    .login-logo .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--gradient-main);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .login-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+    .login-subtitle { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 0.5rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      outline: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-input:focus {
+      border-color: rgba(168,85,247,0.6);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+    }
+
+    .input-wrapper { position: relative; }
+    .input-icon {
+      position: absolute;
+      left: 1rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .input-wrapper .form-input { padding-left: 2.8rem; }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+    }
+    .checkbox-label input { accent-color: var(--accent-2); width: 15px; height: 15px; }
+    .forgot-link { font-size: 0.85rem; color: rgba(168,85,247,0.9); transition: color var(--transition); }
+    .forgot-link:hover { color: white; }
+
+    .btn-login {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gradient-main);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: all var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,0.5); }
+    .btn-login:hover::before { opacity: 1; }
+    .btn-login:active { transform: scale(0.98); }
+    .btn-login.loading .btn-text { opacity: 0; }
+    .btn-login .spinner {
+      display: none;
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin-slow 0.8s linear infinite;
+      position: absolute;
+    }
+    .btn-login.loading .spinner { display: block; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.82rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .social-logins {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.14); color: white; }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .login-footer a { color: rgba(168,85,247,0.9); font-weight: 600; }
+    .login-footer a:hover { color: white; }
+
+    .error-msg {
+      display: none;
+      background: rgba(239,68,68,0.15);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.9rem;
+      font-size: 0.83rem;
+      color: #fca5a5;
+      margin-bottom: 1rem;
+    }
+    .error-msg.show { display: block; animation: fadeInUp 0.3s ease; }
+
+    .theme-toggle-login {
+      position: fixed;
+      top: 1.5rem; right: 1.5rem;
+      z-index: 100;
+    }
+
+    /* Floating stats */
+    .float-stats {
+      position: fixed;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1.5rem;
+      z-index: 10;
+    }
+    .float-stat {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.8);
+    }
+    .float-stat-val { font-family: 'Syne',sans-serif; font-weight: 700; font-size: 1.1rem; color: white; }
+    .float-stat-label { font-size: 0.7rem; opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <!-- BG Blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle-login">
+    <button class="btn-theme" title="Toggle theme">🌙</button>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">⚡</div>
+        CODTECH
+      </div>
+
+      <h1 class="login-title">Welcome back 👋</h1>
+      <p class="login-subtitle">Sign in to continue your learning journey</p>
+
+      <div class="error-msg" id="error-msg">⚠️ Invalid credentials. Try <strong>demo@codtech.com</strong> / <strong>demo123</strong></div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="email" class="form-input" id="email" placeholder="you@example.com" value="demo@codtech.com" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" id="password" placeholder="Enter password" value="demo123" />
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" checked />
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button class="btn-login" id="login-btn" onclick="handleLogin()">
+        <div class="spinner"></div>
+        <span class="btn-text">Sign In ⚡</span>
+      </button>
+
+      <div class="divider">or continue with</div>
+
+      <div class="social-logins">
+        <button class="social-btn" onclick="handleSocialLogin('Google')">🌐 Google</button>
+        <button class="social-btn" onclick="handleSocialLogin('GitHub')">🐱 GitHub</button>
+      </div>
+
+      <div class="login-footer">
+        Don't have an account? <a href="#" onclick="handleSignup()">Sign up free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Stats -->
+  <div class="float-stats">
+    <div class="float-stat">
+      <div class="float-stat-val">12K+</div>
+      <div class="float-stat-label">Learners</div>
+    </div>
+    <div class="float-stat">
+      <div class="float-stat-val">50+</div>
+      <div class="float-stat-label">Courses</div>
+    </div>
+    <div class="float-stat">
+      <div class="float-stat-val">98%</div>
+      <div class="float-stat-label">Success Rate</div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>
+    function handleLogin() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('login-btn');
+      const errMsg = document.getElementById('error-msg');
+
+      if (!email || !password) {
+        errMsg.classList.add('show');
+        return;
+      }
+
+      btn.classList.add('loading');
+      errMsg.classList.remove('show');
+
+      setTimeout(() => {
+        // Accept any credentials for demo
+        const name = email.split('@')[0].replace(/[^a-zA-Z]/g, ' ').trim() || 'Learner';
+        const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
+        setUser({ email, name: formattedName, joinDate: new Date().toISOString() });
+
+        // Initialize some demo progress if none
+        const prog = getProgress();
+        if (Object.keys(prog).length === 0) {
+          setProgress({ 1: 65, 2: 30, 3: 0, 4: 0, 5: 0, 6: 0 });
+          localStorage.setItem('codtech_xp', '450');
+        }
+
+        btn.classList.remove('loading');
+        window.location.href = 'dashboard.html';
+      }, 1500);
+    }
+
+    function handleSocialLogin(provider) {
+      setUser({ email: 'demo@codtech.com', name: 'Alex Learner', joinDate: new Date().toISOString() });
+      const prog = getProgress();
+      if (Object.keys(prog).length === 0) {
+        setProgress({ 1: 65, 2: 30, 3: 0, 4: 0, 5: 0, 6: 0 });
+        localStorage.setItem('codtech_xp', '450');
+      }
+      window.location.href = 'dashboard.html';
+    }
+
+    function handleSignup() {
+      // Same as login for demo
+      setUser({ email: 'new@codtech.com', name: 'New Learner', joinDate: new Date().toISOString() });
+      setProgress({});
+      localStorage.setItem('codtech_xp', '0');
+      window.location.href = 'dashboard.html';
+    }
+
+    // Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
